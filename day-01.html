@@ -96,8 +96,8 @@
 
 <div id="share" hidden>
   <h2>שתפו בקבוצה</h2>
-  <label for="exp"><b>מה יצא לכם בניסוי של "נסו היום"?</b> (לפחות 5 מילים)</label>
-  <textarea id="exp" rows="3" placeholder="מה ביקשתם, ומה ה-AI ענה או עשה?"></textarea>
+  <label for="exp"><b>מה ביקשתם מה-AI בניסוי של "נסו היום", ומה הוא ענה?</b> (לפחות 12 מילים – אפשר להדביק קטע מהתשובה שקיבלתם)</label>
+  <textarea id="exp" rows="4" placeholder="ביקשתי: ...&#10;הוא ענה: ..."></textarea>
   <label for="learn"><b>מה למדתם מהניסוי?</b> (לפחות 5 מילים)</label>
   <textarea id="learn" rows="3" placeholder="מה הפתיע אתכם? מה תעשו אחרת מעכשיו?"></textarea>
   <p class="hint" id="need"></p>
@@ -173,7 +173,9 @@ function grade() {
 
 // ponytail: WhatsApp's in-app preview blocks window.open, clipboard and share; a plain link + visible text is all that survives
 // ponytail: no emoji in the share text – wa.me/WhatsApp desktop turned ✅/🧪 into "?"
-const MIN_WORDS = 5;
+// ponytail: can't prove the experiment happened; requiring a pasted answer + rejecting "didn't do it" is the cheap filter
+const MIN = { exp: 12, learn: 5 };
+const NOT_DONE = /לא (הצלחתי|עשיתי|ניסיתי|הספקתי)|אין לי זמן/;
 const val = id => document.getElementById(id).value.trim();
 const words = s => s.split(/\s+/).filter(Boolean).length;
 function shareText() {
@@ -181,10 +183,13 @@ function shareText() {
 }
 function refreshShare() {
   const missing = [["exp", "בניסוי"], ["learn", "במה שלמדתם"]]
-    .map(([id, name]) => [MIN_WORDS - words(val(id)), name]).filter(([n]) => n > 0)
+    .map(([id, name]) => [MIN[id] - words(val(id)), name]).filter(([n]) => n > 0)
     .map(([n, name]) => `עוד ${n} ${n === 1 ? "מילה" : "מילים"} ${name}`);
-  const ok = missing.length === 0;
-  document.getElementById("need").textContent = ok ? "מוכן לשליחה ✓" : "כדי לשלוח: " + missing.join(" · ");
+  const notDone = NOT_DONE.test(val("exp") + " " + val("learn"));
+  const ok = missing.length === 0 && !notDone;
+  document.getElementById("need").textContent = notDone
+    ? "הניסוי עוד לא נעשה. עשו את \"נסו היום\" (כמה דקות), ואם נתקעתם – כתבו בקבוצה מה לא עבד."
+    : ok ? "מוכן לשליחה ✓" : "כדי לשלוח: " + missing.join(" · ");
   const wa = document.getElementById("waLink");
   wa.classList.toggle("off", !ok);
   wa.href = ok ? "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText()) : "#";
