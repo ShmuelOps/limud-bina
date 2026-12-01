@@ -36,6 +36,8 @@
   textarea { width:100%; font:inherit; font-size:16px; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:10px; }
   a.wa { display:inline-block; font:inherit; background:var(--accent); color:#fff; text-decoration:none; border-radius:10px; padding:10px 22px; }
   .home { font-size:14px; color:var(--muted); text-decoration:none; }
+  a.wa.off, button:disabled { opacity:.4; pointer-events:none; }
+  #share label { display:block; margin-top:12px; }
   .hint { font-size:15px; color:var(--muted); }
 </style>
 </head>
@@ -94,10 +96,14 @@
 
 <div id="share" hidden>
   <h2>שתפו בקבוצה</h2>
-  <textarea id="exp" rows="3" placeholder="מה יצא לכם במשימת 'נסו היום'? מה הפתיע אתכם?"></textarea>
+  <label for="exp"><b>מה יצא לכם בניסוי של "נסו היום"?</b> (לפחות 5 מילים)</label>
+  <textarea id="exp" rows="3" placeholder="מה ביקשתם, ומה ה-AI ענה או עשה?"></textarea>
+  <label for="learn"><b>מה למדתם מהניסוי?</b> (לפחות 5 מילים)</label>
+  <textarea id="learn" rows="3" placeholder="מה הפתיע אתכם? מה תעשו אחרת מעכשיו?"></textarea>
+  <p class="hint" id="need"></p>
   <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
   <button type="button" id="copyBtn" onclick="copyShare()">העתקה</button>
-  <p class="hint">הכפתורים לא מגיבים? אפשר לסמן את הטקסט למטה ← "העתק" ← להדביק בקבוצה, או פשוט לשלוח צילום מסך של הציון 📸</p>
+  <p class="hint">הכפתורים לא מגיבים? סמנו את הטקסט למטה ← "העתק" ← הדביקו בקבוצה.</p>
   <textarea id="out" rows="4" readonly></textarea>
 </div>
 </main>
@@ -167,13 +173,26 @@ function grade() {
 
 // ponytail: WhatsApp's in-app preview blocks window.open, clipboard and share; a plain link + visible text is all that survives
 // ponytail: no emoji in the share text – wa.me/WhatsApp desktop turned ✅/🧪 into "?"
+const MIN_WORDS = 5;
+const val = id => document.getElementById(id).value.trim();
+const words = s => s.split(/\s+/).filter(Boolean).length;
 function shareText() {
-  return `לימוד בינה – יום ${DAY}\nציון: ${lastScore}\nהניסוי שלי: ${document.getElementById("exp").value.trim() || "-"}`;
+  return `לימוד בינה – יום ${DAY}\nציון: ${lastScore}\nהניסוי שלי: ${val("exp")}\nמה למדתי: ${val("learn")}`;
 }
 function refreshShare() {
-  document.getElementById("out").value = shareText();
-  document.getElementById("waLink").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText());
+  const missing = [["exp", "בניסוי"], ["learn", "במה שלמדתם"]]
+    .map(([id, name]) => [MIN_WORDS - words(val(id)), name]).filter(([n]) => n > 0)
+    .map(([n, name]) => `עוד ${n} ${n === 1 ? "מילה" : "מילים"} ${name}`);
+  const ok = missing.length === 0;
+  document.getElementById("need").textContent = ok ? "מוכן לשליחה ✓" : "כדי לשלוח: " + missing.join(" · ");
+  const wa = document.getElementById("waLink");
+  wa.classList.toggle("off", !ok);
+  wa.href = ok ? "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText()) : "#";
+  document.getElementById("copyBtn").disabled = !ok;
+  document.getElementById("out").value = ok ? shareText() : "";
 }
+document.getElementById("learn").addEventListener("input", refreshShare);
+document.getElementById("waLink").addEventListener("click", e => { if (e.currentTarget.classList.contains("off")) e.preventDefault(); });
 document.getElementById("exp").addEventListener("input", refreshShare);
 function copyShare() {
   const done = () => document.getElementById("copyBtn").textContent = "הועתק ✓";
