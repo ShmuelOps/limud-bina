@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יום 1 – מה זה LLM</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#fff; --line:#e4e4e0; --accent:#c2410c; --ok:#15803d; --bad:#b91c1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --fg:#ececee; --muted:#9a9aa0; --card:#1f1f22; --line:#2f2f33; --accent:#fb923c; --ok:#4ade80; --bad:#f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 18px/1.75 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; }
+  .tag { color:var(--accent); font-weight:600; font-size:14px; letter-spacing:.03em; }
+  h1 { font-size: 32px; line-height:1.25; margin:.2em 0 .3em; }
+  h2 { font-size: 23px; margin-top: 1.8em; }
+  .lead { color:var(--muted); font-size:19px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:1.2em 0; }
+  .box b { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin:1em 0; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:right; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:3em 0 2em; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:14px 0; }
+  .q p { margin:0 0 8px; font-weight:600; }
+  .q label { display:block; padding:6px 8px; border-radius:8px; cursor:pointer; }
+  .q label:hover { background:var(--line); }
+  .q input { margin-left:8px; }
+  .q.right { border-color:var(--ok); }
+  .q.wrong { border-color:var(--bad); }
+  .why { display:none; font-size:15px; color:var(--muted); margin-top:8px; }
+  .q.right .why, .q.wrong .why { display:block; }
+  button { font:inherit; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 22px; cursor:pointer; }
+  #result { font-size:22px; font-weight:700; margin-top:18px; }
+  textarea { width:100%; font:inherit; font-size:16px; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:10px; }
+  a.wa { display:inline-block; font:inherit; background:var(--accent); color:#fff; text-decoration:none; border-radius:10px; padding:10px 22px; }
+  .home { font-size:14px; color:var(--muted); text-decoration:none; }
+  .hint { font-size:15px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="./">← כל השיעורים</a>
+<div class="tag">לימוד בינה · יום 1</div>
+<h1>מה זה בכלל LLM, ולמה יש כל כך הרבה מודלים?</h1>
+<p class="lead">5 דקות קריאה. בסוף – שאלון קצר. צריך 80% כדי להתקדם ליום הבא.</p>
+
+<h2>ההשלמה האוטומטית הכי חכמה בעולם</h2>
+<p>אתם מכירים את המקלדת בטלפון שמציעה את המילה הבאה? כתבתם "בוקר" והיא מציעה "טוב". זה בדיוק הרעיון של <b>LLM</b> – Large Language Model, "מודל שפה גדול". רק שבמקום לנחש מילה אחת לפי שתי מילים קודמות, הוא מנחש את ההמשך לפי אלפי עמודים של הקשר, ועושה את זה טוב מספיק כדי לכתוב מאמר, לתקן קוד או לסכם חוזה.</p>
+<p>כשאתם שואלים את ChatGPT או את Claude שאלה, המודל לא "מחפש תשובה במאגר". הוא מייצר את התשובה חתיכה אחרי חתיכה: בכל צעד הוא שואל את עצמו "מה הכי סביר שיבוא עכשיו?", כותב את זה, וחוזר חלילה. את החתיכות האלה קוראים <b>טוקנים</b> – בערך חצי מילה עד מילה כל אחד.</p>
+
+<div class="box"><b>במשפט אחד:</b> LLM הוא תוכנה שלמדה מכמות עצומה של טקסט איך שפה בנויה, ומשתמשת בזה כדי לנבא – מילה אחרי מילה – מה התשובה הכי מתאימה לבקשה שלכם.</div>
+
+<h2>איך הוא "למד"?</h2>
+<p>המודל עבר <b>אימון</b>: הראו לו מיליארדי משפטים מהאינטרנט, מספרים ומקוד, ובכל פעם הסתירו את המילה הבאה וביקשו ממנו לנחש. כשטעה – תיקנו אותו מעט. אחרי טריליוני תיקונים כאלה הוא קלט לא רק דקדוק, אלא גם עובדות, סגנונות כתיבה ודפוסי חשיבה.</p>
+<p>כל מה שלמד נשמר ב<b>פרמטרים</b> – מיליארדי מספרים קטנים, כמו כפתורי כוונון. אין בתוכו "קובץ ויקיפדיה"; הידע מפוזר בכפתורים האלה. בגלל זה הוא לפעמים טועה בביטחון מלא – הוא מנבא מה <i>נשמע</i> נכון, לא בודק מול מקור.</p>
+<p>ואחרי האימון הגדול יש שלב שני: מלמדים את המודל להיות עוזר – לענות לעניין, להודות כשהוא לא יודע ולסרב לבקשות מזיקות.</p>
+
+<h2>מודל גדול מול מודל קטן</h2>
+<p>"גודל" של מודל הוא בעיקר כמה פרמטרים יש לו. תחשבו על זה כמו על צוות במשרד:</p>
+<table>
+  <tr><th></th><th>מודל קטן</th><th>מודל גדול</th></tr>
+  <tr><td>דוגמה</td><td>Claude Haiku, גרסאות "mini" של GPT</td><td>Claude Opus, הגרסאות המלאות של GPT ו-Gemini</td></tr>
+  <tr><td>מהירות</td><td>מהיר מאוד</td><td>איטי יותר</td></tr>
+  <tr><td>מחיר</td><td>זול</td><td>יקר יותר (פי כמה)</td></tr>
+  <tr><td>חוזק</td><td>משימות פשוטות: סיווג, תרגום, סיכום קצר</td><td>משימות מורכבות: תכנון, קוד, ניתוח עמוק</td></tr>
+</table>
+<p>מודל קטן הוא כמו מתמחה זריז – מצוין למשימות ברורות. מודל גדול הוא כמו מומחה בכיר – שווה את הזמן והכסף כשהבעיה באמת קשה. הרבה פעמים יש גם מודל "באמצע" (אצל Anthropic זה Sonnet) שהוא פשרה טובה לרוב העבודה.</p>
+<div class="box"><b>טיפ מעשי:</b> גדול יותר לא תמיד טוב יותר. לשאלה פשוטה, מודל קטן יענה כמעט אותו דבר – רק מהר וזול יותר.</div>
+
+<h2>גרסה חדשה מול גרסה ישנה</h2>
+<p>מספר הגרסה (למשל 4 מול 5) מציין "דור". גרסה חדשה בדרך כלל:</p>
+<ul>
+  <li><b>אומנה על מידע עדכני יותר</b> – לכל מודל יש "תאריך חיתוך ידע"; על מה שקרה אחריו הוא לא יודע (אלא אם נותנים לו לחפש ברשת).</li>
+  <li><b>חכמה יותר באותו גודל</b> – שיטות אימון משתפרות, אז מודל קטן מהדור החדש מנצח לפעמים מודל גדול מהדור הקודם.</li>
+  <li><b>יודעת יותר דברים חדשים</b> – לראות תמונות, להשתמש בכלים, לחשוב לפני שהיא עונה, לקרוא מסמכים ארוכים יותר.</li>
+</ul>
+<p>לכן כשאתם רואים שם כמו "Sonnet 5.5" – המילה אומרת לכם את <b>הגודל</b>, והמספר אומר לכם את <b>הדור</b>. שני צירים שונים.</p>
+
+<div class="box"><b>לסיכום:</b> LLM מנבא טקסט מילה אחרי מילה על סמך מה שלמד באימון. הגודל קובע כמה הוא חזק, מהיר ויקר. הגרסה קובעת עד כמה הוא עדכני ומשוכלל. בוחרים מודל לפי המשימה – לא תמיד הכי גדול.</div>
+
+<h2>נסו היום (3 דקות)</h2>
+<div class="box">
+<p><b>1.</b> פתחו את הצ'אט שאתם עובדים איתו ושאלו: <i>"מה תאריך חיתוך הידע שלך, ובאיזה מודל אני משתמש עכשיו?"</i></p>
+<p><b>2.</b> אם אפשר להחליף מודל (בדרך כלל יש תפריט בראש המסך), שאלו את אותה שאלה במודל קטן ובמודל גדול: <i>"תן לי 3 רעיונות לארוחת ערב מהירה עם מה שיש בבית: ביצים, אורז וירקות"</i>. שימו לב להבדל במהירות ובאיכות.</p>
+</div>
+
+<hr>
+<h2>שאלון – בואו נבדוק</h2>
+<form id="quiz"></form>
+<button type="button" onclick="grade()">בדיקה וציון</button>
+<div id="result"></div>
+
+<div id="share" hidden>
+  <h2>שתפו בקבוצה</h2>
+  <textarea id="exp" rows="3" placeholder="מה יצא לכם במשימת 'נסו היום'? מה הפתיע אתכם?"></textarea>
+  <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+  <button type="button" id="copyBtn" onclick="copyShare()">העתקה</button>
+  <p class="hint">הכפתורים לא מגיבים? אפשר לסמן את הטקסט למטה ← "העתק" ← להדביק בקבוצה, או פשוט לשלוח צילום מסך של הציון 📸</p>
+  <textarea id="out" rows="4" readonly></textarea>
+</div>
+</main>
+
+<script>
+const DAY = 1;
+const PASS = 80;
+let lastScore = 0;
+const QUESTIONS = [
+  { q: "מה LLM עושה בבסיס, כשהוא כותב תשובה?",
+    o: ["מחפש את התשובה במאגר מוכן", "מנבא את הטוקן הבא שוב ושוב", "מעתיק דף מוויקיפדיה", "שואל אדם אחר ברקע"],
+    a: 1, why: "המודל מייצר תשובה חתיכה אחרי חתיכה, בכל פעם מנבא מה הכי סביר שיבוא." },
+  { q: "מה זה 'טוקן'?",
+    o: ["סיסמה לחשבון", "יחידת תשלום חודשית", "חתיכת טקסט קטנה – בערך חצי מילה עד מילה", "סוג של מודל קטן"],
+    a: 2, why: "המודל קורא וכותב בטוקנים, יחידות טקסט קטנות." },
+  { q: "איפה נשמר הידע שהמודל למד?",
+    o: ["במיליארדי פרמטרים – מספרים פנימיים", "בקובץ טקסט מסודר לפי נושאים", "בשרת של גוגל", "בהיסטוריית הצ'אט שלכם"],
+    a: 0, why: "הידע מפוזר בפרמטרים, ולכן אין 'מקור' שהמודל בודק מולו." },
+  { q: "למה מודל יכול לטעות בביטחון מלא?",
+    o: ["כי הוא מתעייף", "כי הוא מנבא מה נשמע נכון, ולא בודק מול מקור", "כי מישהו תכנת אותו לשקר", "זה לא קורה אף פעם"],
+    a: 1, why: "המודל מייצר את ההמשך הסביר – וזה לא תמיד ההמשך הנכון." },
+  { q: "מה בדרך כלל נכון לגבי מודל קטן לעומת מודל גדול?",
+    o: ["הקטן איטי ויקר יותר", "הקטן מהיר וזול יותר, אבל חלש יותר במשימות מורכבות", "אין שום הבדל חוץ מהשם", "הקטן תמיד מדויק יותר"],
+    a: 1, why: "פחות פרמטרים = מהיר וזול, אבל פחות כוח למשימות קשות." },
+  { q: "צריך לסווג 10,000 מיילים ל'חשוב' / 'לא חשוב'. איזה מודל הכי הגיוני?",
+    o: ["הכי גדול שיש, תמיד", "מודל קטן ומהיר", "אף מודל לא יכול", "רק מודל מהדור הישן"],
+    a: 1, why: "משימה פשוטה וחוזרת – מודל קטן יעשה אותה מהר וזול כמעט באותה איכות." },
+  { q: "מה זה 'תאריך חיתוך ידע'?",
+    o: ["התאריך שבו המודל יפסיק לעבוד", "התאריך שעד אליו המידע שהמודל אומן עליו מגיע", "תאריך תשלום המנוי", "התאריך שבו המודל נוצר בדיוק"],
+    a: 1, why: "על אירועים אחרי התאריך הזה המודל לא יודע, אלא אם נותנים לו חיפוש ברשת." },
+  { q: "בשם 'Sonnet 5.5' – מה מציין המספר?",
+    o: ["את הגודל", "את המחיר בדולרים", "את הדור / הגרסה", "את מספר המשתמשים"],
+    a: 2, why: "המילה (Haiku/Sonnet/Opus) מציינת גודל, המספר מציין דור." },
+  { q: "האם מודל קטן מדור חדש יכול לנצח מודל גדול מדור ישן?",
+    o: ["כן, כי שיטות האימון משתפרות", "לא, גודל תמיד מנצח", "רק בימי שישי", "רק אם משלמים יותר"],
+    a: 0, why: "כל דור משפר את שיטות האימון, אז גם מודלים קטנים חדשים מתחזקים." }
+];
+
+const form = document.getElementById("quiz");
+QUESTIONS.forEach((item, i) => {
+  const div = document.createElement("div");
+  div.className = "q";
+  div.innerHTML = `<p>${i + 1}. ${item.q}</p>` +
+    item.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}">${opt}</label>`).join("") +
+    `<div class="why">${item.why}</div>`;
+  form.appendChild(div);
+});
+
+function grade() {
+  let correct = 0;
+  QUESTIONS.forEach((item, i) => {
+    const picked = form.querySelector(`input[name="q${i}"]:checked`);
+    const ok = picked && Number(picked.value) === item.a;
+    if (ok) correct++;
+    form.children[i].className = "q " + (ok ? "right" : "wrong");
+  });
+  const score = Math.round(correct / QUESTIONS.length * 100);
+  const res = document.getElementById("result");
+  res.textContent = `הציון שלך: ${score} (${correct}/${QUESTIONS.length}) – ` +
+    (score >= PASS ? "עברת! אפשר להתקדם ליום הבא 🎉" : `צריך ${PASS} כדי לעבור. קרא שוב את ההסברים ונסה שוב.`);
+  res.style.color = score >= PASS ? "var(--ok)" : "var(--bad)";
+  lastScore = score;
+  try { localStorage.setItem("limud-day-" + DAY, score); } catch (e) {} // ponytail: per-device progress, shown on the index page
+  refreshShare();
+  document.getElementById("share").hidden = false;
+}
+
+// ponytail: WhatsApp's in-app preview blocks window.open, clipboard and share; a plain link + visible text is all that survives
+function shareText() {
+  return `📚 לימוד בינה – יום ${DAY}\n✅ ציון: ${lastScore}\n🧪 הניסוי שלי: ${document.getElementById("exp").value.trim() || "-"}`;
+}
+function refreshShare() {
+  document.getElementById("out").value = shareText();
+  document.getElementById("waLink").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+}
+document.getElementById("exp").addEventListener("input", refreshShare);
+function copyShare() {
+  const done = () => document.getElementById("copyBtn").textContent = "הועתק ✓";
+  navigator.clipboard.writeText(shareText()).then(done).catch(() => { const o = document.getElementById("out"); o.focus(); o.select(); });
+}
+</script>
+</body>
+</html>

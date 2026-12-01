@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לימוד בינה</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#fff; --line:#e4e4e0; --accent:#c2410c; --ok:#15803d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --fg:#ececee; --muted:#9a9aa0; --card:#1f1f22; --line:#2f2f33; --accent:#fb923c; --ok:#4ade80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 18px/1.7 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 32px; margin:.2em 0 .2em; }
+  .lead { color:var(--muted); }
+  a.day { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:12px 0; color:inherit; text-decoration:none; }
+  a.day:hover { border-color:var(--accent); }
+  .num { color:var(--accent); font-weight:700; min-width:56px; }
+  .t { flex:1; }
+  .done { color:var(--ok); font-weight:600; font-size:15px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>לימוד בינה 🧠</h1>
+<p class="lead">קורס יומי קליל: איך להשתמש ב-AI בעבודה וביומיום, בלי להיות מפתחים. כל יום – קריאה קצרה, משימה מעשית ושאלון (80% כדי לעבור).</p>
+<div id="list"></div>
+</main>
+<script>
+// the daily routine appends one line here each time a lesson is sent to the group
+const LESSONS = [
+  { n: 1, title: "מה זה בכלל LLM, ולמה יש כל כך הרבה מודלים?" },
+];
+const list = document.getElementById("list");
+for (const { n, title } of LESSONS) {
+  let score = null; try { score = localStorage.getItem("limud-day-" + n); } catch (e) {}
+  const a = document.createElement("a");
+  a.className = "day"; a.href = `day-${String(n).padStart(2, "0")}.html`;
+  a.innerHTML = `<span class="num">יום ${n}</span><span class="t"></span>` + (score !== null ? `<span class="done">${score >= 80 ? "✓" : "↻"} ${score}</span>` : "");
+  a.querySelector(".t").textContent = title;
+  list.appendChild(a);
+}
+</script>
+</body>
+</html>
