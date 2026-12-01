@@ -166,12 +166,13 @@ function grade() {
 }
 
 // ponytail: WhatsApp's in-app preview blocks window.open, clipboard and share; a plain link + visible text is all that survives
+// ponytail: no emoji in the share text – wa.me/WhatsApp desktop turned ✅/🧪 into "?"
 function shareText() {
-  return `📚 לימוד בינה – יום ${DAY}\n✅ ציון: ${lastScore}\n🧪 הניסוי שלי: ${document.getElementById("exp").value.trim() || "-"}`;
+  return `לימוד בינה – יום ${DAY}\nציון: ${lastScore}\nהניסוי שלי: ${document.getElementById("exp").value.trim() || "-"}`;
 }
 function refreshShare() {
   document.getElementById("out").value = shareText();
-  document.getElementById("waLink").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+  document.getElementById("waLink").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText());
 }
 document.getElementById("exp").addEventListener("input", refreshShare);
 function copyShare() {
