@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יום 2 – צ'אט מול תוכנה במחשב</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1f; --muted:#6b6b70; --card:#fff; --line:#e4e4e0; --accent:#c2410c; --ok:#15803d; --bad:#b91c1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --fg:#ececee; --muted:#9a9aa0; --card:#1f1f22; --line:#2f2f33; --accent:#fb923c; --ok:#4ade80; --bad:#f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font: 18px/1.75 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; }
+  .tag { color:var(--accent); font-weight:600; font-size:14px; letter-spacing:.03em; }
+  h1 { font-size: 32px; line-height:1.25; margin:.2em 0 .3em; }
+  h2 { font-size: 23px; margin-top: 1.8em; }
+  .lead { color:var(--muted); font-size:19px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:1.2em 0; }
+  .box b { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin:1em 0; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:right; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:3em 0 2em; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:14px 0; }
+  .q p { margin:0 0 8px; font-weight:600; }
+  .q label { display:block; padding:6px 8px; border-radius:8px; cursor:pointer; }
+  .q label:hover { background:var(--line); }
+  .q input { margin-left:8px; }
+  .q.right { border-color:var(--ok); }
+  .q.wrong { border-color:var(--bad); }
+  .why { display:none; font-size:15px; color:var(--muted); margin-top:8px; }
+  .q.right .why, .q.wrong .why { display:block; }
+  button { font:inherit; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 22px; cursor:pointer; }
+  #result { font-size:22px; font-weight:700; margin-top:18px; }
+  textarea { width:100%; font:inherit; font-size:16px; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:10px; }
+  a.wa { display:inline-block; font:inherit; background:var(--accent); color:#fff; text-decoration:none; border-radius:10px; padding:10px 22px; }
+  .home { font-size:14px; color:var(--muted); text-decoration:none; }
+  a.wa.off, button:disabled { opacity:.4; pointer-events:none; }
+  #expBox label { display:block; margin-top:12px; }
+  .hint { font-size:15px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="./">← כל השיעורים</a>
+<div class="tag">לימוד בינה · יום 2</div>
+<h1>צ'אט באתר מול תוכנה במחשב: מה כל אחד יודע לעשות?</h1>
+<p class="lead">6 דקות קריאה. בסוף – שאלון קצר. צריך 80% כדי להתקדם ליום הבא.</p>
+
+<h2>אותו מוח, ידיים אחרות</h2>
+<p>ביום 1 למדנו שה-LLM הוא "המוח": הוא מנבא טקסט. אבל מוח לבד לא עושה כלום בעולם. מה שקובע מה ה-AI יכול לעשות בשבילכם הוא <b>סל הכלים</b> שנותנים לו – הידיים שלו.</p>
+<p>אותו מודל בדיוק (נניח Claude Sonnet) יכול לשבת בשני "גופים" שונים: בחלון צ'אט באתר, או בתוכנה שמותקנת אצלכם במחשב. המוח זהה – אבל מה שהוא מסוגל לגעת בו שונה לגמרי.</p>
+<div class="box"><b>אנלוגיה:</b> צ'אט באתר הוא כמו יועץ מומחה שמדבר איתכם בטלפון – תשלחו לו קבצים והוא יחזיר תשובות. תוכנה מותקנת היא כמו אותו יועץ שבא אליכם למשרד, יושב ליד המחשב שלכם ופותח בעצמו את התיקיות.</div>
+
+<h2>מה יש בסל של צ'אט באתר</h2>
+<p>ChatGPT, Claude.ai, Gemini – כולם הגיעו לסל כלים די דומה:</p>
+<ul>
+  <li><b>חיפוש ברשת</b> – כדי לענות על דברים שקרו אחרי תאריך חיתוך הידע.</li>
+  <li><b>קריאת קבצים שמעלים</b> – PDF, תמונה, צילום מסך, אקסל.</li>
+  <li><b>הרצת חישובים</b> – המודל כותב לעצמו תוכנית קטנה ברקע כדי לנתח טבלה או לצייר גרף, במקום "לנחש" מספרים.</li>
+  <li><b>יצירת תוצרים</b> – מסמך, מצגת, גיליון, תמונה או עמוד אינטרנט קטן שאפשר להוריד או לשתף.</li>
+  <li><b>זיכרון ופרויקטים</b> – לשמור הוראות קבועות ומסמכי רקע כך שלא צריך להסביר כל פעם מההתחלה.</li>
+  <li><b>קול</b> – לדבר במקום להקליד.</li>
+</ul>
+<p>היתרון: אין מה להתקין, עובד מכל מחשב ומהטלפון, ובטוח – הוא לא יכול לגעת בשום דבר במחשב שלכם בלי שתעלו לו קובץ.</p>
+<p>המגבלה: הכל עובר דרככם. אתם מעלים, אתם מורידים, אתם מעתיקים ומדביקים. על 50 קבצים בתיקייה – זה מתיש.</p>
+
+<h2>מה מוסיפה תוכנה שמותקנת במחשב</h2>
+<p>כלים כמו <b>Claude Code</b>, ו-<b>Cowork</b> (הגרסה של Anthropic למי שאינו מפתח), או <b>Codex</b> של OpenAI, רצים על המחשב שלכם. כשנותנים להם גישה, נוספים לסל כלים חזקים:</p>
+<ul>
+  <li><b>גישה לקבצים ולתיקיות</b> – "עבור על כל החשבוניות בתיקיית ההורדות ותסכם לי אותן בטבלה". בלי להעלות אף קובץ.</li>
+  <li><b>יצירה ועריכה ישירה</b> – הוא שומר את הקובץ החדש בתיקייה, או מתקן את הקיים במקום.</li>
+  <li><b>הרצת פעולות במחשב</b> – לשנות שמות ל-200 תמונות, להמיר קבצים, לארגן תיקייה.</li>
+  <li><b>עבודה ארוכה ועצמאית</b> – משימה של כמה שלבים: לקרוא, לחשוב, לעשות, לבדוק את עצמו, לתקן – בלי שתלחצו "המשך" בכל צעד.</li>
+  <li><b>שליטה בדפדפן</b> – בחלק מהכלים הוא יכול לפתוח אתר, לקרוא ולמלא בשבילכם.</li>
+</ul>
+<div class="box"><b>שימו לב:</b> גם לצ'אט יש לפעמים "אפליקציה למחשב". זה לא אותו דבר! אפליקציה שהיא רק חלון לאותו צ'אט לא נותנת גישה לקבצים. מה שקובע הוא <b>אילו כלים</b> יש לו – לא איפה הוא פתוח.</div>
+
+<h2>ומה המחיר?</h2>
+<table>
+  <tr><th></th><th>צ'אט באתר</th><th>תוכנה במחשב</th></tr>
+  <tr><td>התקנה</td><td>אין</td><td>צריך להתקין ולתת הרשאות</td></tr>
+  <tr><td>גישה לקבצים</td><td>רק מה שמעלים</td><td>לתיקיות שאישרתם</td></tr>
+  <tr><td>מתאים ל</td><td>שאלות, כתיבה, ניתוח של כמה קבצים</td><td>עבודה על הרבה קבצים, משימות חוזרות, אוטומציה</td></tr>
+  <tr><td>סיכון</td><td>נמוך</td><td>גבוה יותר – הוא יכול לשנות ולמחוק</td></tr>
+</table>
+<p>כלי שיכול לעשות יותר יכול גם לטעות יותר. לכן התוכנות האלה שואלות לפני פעולות רגישות, ולכן כדאי לתת להן גישה רק לתיקייה של המשימה – לא לכל המחשב – ולשמור גיבוי לפני שינוי גדול.</p>
+
+<div class="box"><b>שאלתם בקבוצה:</b> "איך בכלל מחליפים מודל? לא מצאתי." – חפשו את <b>שם המודל</b> שכתוב ליד תיבת ההקלדה או בראש המסך, ולחצו עליו: נפתחת רשימה לבחירה. בגרסה החינמית הרשימה קצרה (לפעמים מודל אחד או שניים, והשאר נעולים למנויים) – וזה בסדר גמור, אין צורך לשלם בשביל הקורס. גם בורר המודלים הוא חלק מ"סל הכלים" של הצ'אט: כל אתר מחליט מה לשים בו.</div>
+
+<h2>ומה עם "קונקטורים"?</h2>
+<p>יש סוג שלישי של כלים: חיבור לשירותים כמו Gmail, יומן, Drive או WhatsApp. זה עולם שלם – ועליו מחר, ביום 3.</p>
+
+<div class="box"><b>לסיכום:</b> המודל הוא המוח, הכלים הם הידיים. צ'אט באתר – פשוט ובטוח, אבל אתם המתווכים. תוכנה במחשב – עובדת ישירות על הקבצים שלכם ומבצעת משימות ארוכות, אבל דורשת הרשאות וזהירות. בוחרים לפי המשימה: שאלה – צ'אט. ערימת קבצים – תוכנה.</div>
+
+<h2>נסו היום (5 דקות)</h2>
+<div class="box">
+<p><b>1.</b> בצ'אט שאתם עובדים איתו, העלו צילום מסך של חשבון (חשמל, טלפון, כרטיס אשראי) ובקשו: <i>"תסביר לי את החשבון הזה בשפה פשוטה, ותגיד אם יש סעיף שנראה חריג."</i> שימו לב שהוא קורא רק מה שהעליתם.</p>
+<p><b>2.</b> שאלו את אותו צ'אט: <i>"אילו כלים יש לך בשיחה הזאת? אתה יכול לחפש ברשת, להריץ חישובים, לקרוא קבצים במחשב שלי?"</i> – וראו מה הוא עונה על עצמו.</p>
+</div>
+
+<h2>מה יצא לכם בניסוי?</h2>
+<div class="box" id="expBox">
+  <label for="exp"><b>מה ביקשתם מה-AI בניסוי של "נסו היום", ומה הוא ענה?</b> (לפחות 12 מילים – אפשר להדביק קטע מהתשובה שקיבלתם)</label>
+  <textarea id="exp" rows="4" placeholder="ביקשתי: ...&#10;הוא ענה: ..."></textarea>
+  <label for="learn"><b>מה למדתם מהניסוי?</b> (לפחות 5 מילים)</label>
+  <textarea id="learn" rows="3" placeholder="מה הפתיע אתכם? מה תעשו אחרת מעכשיו?"></textarea>
+  <p class="hint" id="need"></p>
+</div>
+
+<hr>
+<h2>שאלון – בואו נבדוק</h2>
+<form id="quiz"></form>
+<button type="button" id="gradeBtn" onclick="grade()">בדיקה וציון</button>
+<div id="result"></div>
+
+<div id="share" hidden>
+  <h2>שתפו בקבוצה</h2>
+  <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+  <button type="button" id="copyBtn" onclick="copyShare()">העתקה</button>
+  <p class="hint">הכפתורים לא מגיבים? סמנו את הטקסט למטה ← "העתק" ← הדביקו בקבוצה.</p>
+  <textarea id="out" rows="4" readonly></textarea>
+</div>
+</main>
+
+<script>
+const DAY = 2;
+const PASS = 80;
+let lastScore = 0;
+const QUESTIONS = [
+  { q: "אותו מודל בדיוק רץ בצ'אט באתר ובתוכנה במחשב. מה שונה ביניהם?",
+    o: ["המוח – בתוכנה הוא חכם יותר", "השפה שהוא מדבר", "סל הכלים – למה הוא יכול לגשת ומה הוא יכול לעשות", "שום דבר"],
+    a: 2, why: "המודל זהה; מה שמשתנה הוא הכלים – הידיים שלו." },
+  { q: "שאלתם את הצ'אט על אירוע מאתמול והוא ענה נכון. איזה כלי כנראה עזר לו?",
+    o: ["חיפוש ברשת", "זיכרון בין שיחות", "גישה לקבצים במחשב", "מודל גדול יותר"],
+    a: 0, why: "אירוע מאתמול נמצא אחרי תאריך חיתוך הידע – רק חיפוש ברשת נותן אותו." },
+  { q: "יש לכם 80 קבלות PDF בתיקייה ואתם רוצים טבלה מסכמת. מה הכי מתאים?",
+    o: ["להעלות אותן אחת-אחת לצ'אט באתר", "להקליד אותן ידנית לצ'אט", "אי אפשר לעשות את זה עם AI", "תוכנה מותקנת עם גישה לתיקייה"],
+    a: 3, why: "הרבה קבצים במחשב – בדיוק המקום שבו גישה ישירה חוסכת שעות." },
+  { q: "למה הצ'אט מריץ 'תוכנית חישוב' ברקע כשמבקשים ממנו לנתח טבלה?",
+    o: ["כדי לבזבז זמן", "כדי לחשב במדויק במקום לנחש מספרים", "כי אסור לו לכתוב טקסט", "כדי לשלוח את הנתונים לשרת אחר"],
+    a: 1, why: "המודל מנבא טקסט; לחשבון מדויק עדיף להריץ חישוב אמיתי." },
+  { q: "הורדתם 'אפליקציה למחשב' של צ'אט. האם עכשיו הוא יכול לקרוא את כל הקבצים שלכם?",
+    o: ["כן, כל אפליקציה במחשב רואה הכל", "רק בימי חול", "לא בהכרח – תלוי אילו כלים והרשאות יש לו", "כן, אבל רק תמונות"],
+    a: 2, why: "חלון במחשב ≠ גישה לקבצים. מה שקובע הוא הכלים וההרשאות." },
+  { q: "מה היתרון הגדול של צ'אט באתר?",
+    o: ["אין התקנה, עובד מכל מקום, והוא לא נוגע במחשב שלכם", "הוא יכול לשנות קבצים במחשב", "הוא תמיד חכם יותר", "הוא לא צריך אינטרנט"],
+    a: 0, why: "פשוט ובטוח – הוא רואה רק מה שהעליתם." },
+  { q: "אתם נותנים לתוכנה מותקנת לסדר תיקייה. מה הכי נכון לעשות?",
+    o: ["לתת לה גישה לכל המחשב כדי שלא תיתקע", "לכבות את כל השאלות שהיא שואלת", "לא לבדוק מה היא עשתה", "לתת גישה רק לתיקייה הרלוונטית ולשמור גיבוי"],
+    a: 3, why: "כלי שיכול לשנות יכול גם לטעות – מגבילים ומגבים." },
+  { q: "מה הכוונה ב'עבודה ארוכה ועצמאית' של תוכנה מותקנת?",
+    o: ["היא עונה לאט יותר", "היא מבצעת כמה שלבים ברצף – עושה, בודקת ומתקנת – בלי שתאשרו כל צעד", "היא עובדת רק בלילה", "היא כותבת תשובות ארוכות יותר"],
+    a: 1, why: "זה ההבדל בין יועץ שעונה על שאלה לעוזר שמבצע משימה." },
+  { q: "רוצים שהצ'אט יזכור בכל שיחה שאתם עורכי דין ושתמיד עונים בעברית. באיזה כלי משתמשים?",
+    o: ["חיפוש ברשת", "הרצת חישובים", "זיכרון / הוראות קבועות / פרויקט", "שליטה בדפדפן"],
+    a: 2, why: "זיכרון ופרויקטים חוסכים להסביר את עצמכם מחדש בכל שיחה." }
+];
+
+const form = document.getElementById("quiz");
+QUESTIONS.forEach((item, i) => {
+  const div = document.createElement("div");
+  div.className = "q";
+  div.innerHTML = `<p>${i + 1}. ${item.q}</p>` +
+    item.o.map((opt, j) => `<label><input type="radio" name="q${i}" value="${j}">${opt}</label>`).join("") +
+    `<div class="why">${item.why}</div>`;
+  form.appendChild(div);
+});
+
+function grade() {
+  if (document.getElementById("gradeBtn").disabled) return;
+  let correct = 0;
+  QUESTIONS.forEach((item, i) => {
+    const picked = form.querySelector(`input[name="q${i}"]:checked`);
+    const ok = picked && Number(picked.value) === item.a;
+    if (ok) correct++;
+    form.children[i].className = "q " + (ok ? "right" : "wrong");
+  });
+  const score = Math.round(correct / QUESTIONS.length * 100);
+  const res = document.getElementById("result");
+  res.textContent = `הציון שלך: ${score} (${correct}/${QUESTIONS.length}) – ` +
+    (score >= PASS ? "עברת! אפשר להתקדם ליום הבא 🎉" : `צריך ${PASS} כדי לעבור. קרא שוב את ההסברים ונסה שוב.`);
+  res.style.color = score >= PASS ? "var(--ok)" : "var(--bad)";
+  lastScore = score;
+  try { localStorage.setItem("limud-day-" + DAY, score); } catch (e) {} // ponytail: per-device progress, shown on the index page
+  refreshShare();
+  document.getElementById("share").hidden = false;
+}
+
+// ponytail: WhatsApp's in-app preview blocks window.open, clipboard and share; a plain link + visible text is all that survives
+// ponytail: no emoji in the share text – wa.me/WhatsApp desktop turned ✅/🧪 into "?"
+// ponytail: can't prove the experiment happened; requiring a pasted answer + rejecting "didn't do it" is the cheap filter
+const MIN = { exp: 12, learn: 5 };
+const NOT_DONE = /לא (הצלחתי|עשיתי|ניסיתי|הספקתי)|אין לי זמן/;
+const val = id => document.getElementById(id).value.trim();
+const words = s => s.split(/\s+/).filter(Boolean).length;
+function shareText() {
+  return `לימוד בינה – יום ${DAY}\nציון: ${lastScore}\nהניסוי שלי: ${val("exp")}\nמה למדתי: ${val("learn")}`;
+}
+function refreshShare() {
+  const missing = [["exp", "בניסוי"], ["learn", "במה שלמדתם"]]
+    .map(([id, name]) => [MIN[id] - words(val(id)), name]).filter(([n]) => n > 0)
+    .map(([n, name]) => `עוד ${n} ${n === 1 ? "מילה" : "מילים"} ${name}`);
+  const notDone = NOT_DONE.test(val("exp") + " " + val("learn"));
+  const ok = missing.length === 0 && !notDone;
+  document.getElementById("need").textContent = notDone
+    ? "הניסוי עוד לא נעשה. עשו את \"נסו היום\" (כמה דקות), ואם נתקעתם – כתבו בקבוצה מה לא עבד."
+    : ok ? "אפשר לעבור לשאלון ✓" : "כדי לקבל ציון: " + missing.join(" · ");
+  const wa = document.getElementById("waLink");
+  wa.classList.toggle("off", !ok);
+  wa.href = ok ? "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText()) : "#";
+  document.getElementById("copyBtn").disabled = !ok;
+  document.getElementById("gradeBtn").disabled = !ok; // ponytail: no experiment, no score
+  document.getElementById("out").value = ok ? shareText() : "";
+}
+document.getElementById("learn").addEventListener("input", refreshShare);
+document.getElementById("waLink").addEventListener("click", e => { if (e.currentTarget.classList.contains("off")) e.preventDefault(); });
+document.getElementById("exp").addEventListener("input", refreshShare);
+refreshShare();
+function copyShare() {
+  const done = () => document.getElementById("copyBtn").textContent = "הועתק ✓";
+  navigator.clipboard.writeText(shareText()).then(done).catch(() => { const o = document.getElementById("out"); o.focus(); o.select(); });
+}
+</script>
+</body>
+</html>
