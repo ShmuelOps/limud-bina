@@ -39,6 +39,9 @@
   a.wa.off, button:disabled { opacity:.4; pointer-events:none; }
   #expBox label { display:block; margin-top:12px; }
   .hint { font-size:15px; color:var(--muted); }
+  .ask { margin:6px 0 26px; }
+  .ask summary { cursor:pointer; color:var(--accent); font-size:15px; }
+  .ask textarea { margin-top:8px; }
 </style>
 </head>
 <body>
@@ -222,6 +225,37 @@ function copyShare() {
   const done = () => document.getElementById("copyBtn").textContent = "הועתק ✓";
   navigator.clipboard.writeText(shareText()).then(done).catch(() => { const o = document.getElementById("out"); o.focus(); o.select(); });
 }
+</script>
+<script>
+// ponytail: ask boxes are built from the article's h2 sections at load, so lessons need no per-section markup
+(() => {
+  const hs = [...document.querySelectorAll("main > h2")];
+  const stop = hs.findIndex(h => h.textContent.startsWith("נסו היום"));
+  hs.slice(0, stop).forEach((h, i) => {
+    const end = hs[i + 1];
+    let body = "";
+    for (let n = h.nextElementSibling; n && n !== end; n = n.nextElementSibling) body += n.innerText.trim() + "\n";
+    body = body.trim();
+    if (body.length > 700) body = body.slice(0, 700) + "…"; // ponytail: keeps the WhatsApp link short enough
+    const box = document.createElement("details");
+    box.className = "ask";
+    box.innerHTML = '<summary>יש לכם שאלה על הקטע הזה?</summary>' +
+      '<textarea rows="2" placeholder="מה לא ברור, או מה עוד מעניין אתכם?"></textarea>' +
+      '<a class="wa off" href="#" target="_blank" rel="noopener">שליחת השאלה בוואטסאפ</a>' +
+      '<p class="hint">הכפתור לא מגיב? סמנו את הטקסט למטה ← "העתק" ← הדביקו בקבוצה.</p>' +
+      '<textarea rows="3" readonly></textarea>';
+    const [q, out] = box.querySelectorAll("textarea"), wa = box.querySelector("a");
+    q.addEventListener("input", () => {
+      const ok = q.value.trim().length > 2;
+      const text = `לימוד בינה – יום ${DAY}\nשאלה על הקטע: ${h.textContent.trim()}\n"${body}"\nהשאלה שלי: ${q.value.trim()}`;
+      wa.classList.toggle("off", !ok);
+      wa.href = ok ? "https://api.whatsapp.com/send?text=" + encodeURIComponent(text) : "#";
+      out.value = ok ? text : "";
+    });
+    wa.addEventListener("click", e => { if (wa.classList.contains("off")) e.preventDefault(); });
+    end.before(box);
+  });
+})();
 </script>
 </body>
 </html>
